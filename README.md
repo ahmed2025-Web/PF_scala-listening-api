@@ -12,11 +12,11 @@ Les écoutes sont stockées en mémoire dans une `Map[UUID, Ecoute]`.
 
 ## Groupe
 
-- Ahmed El Amri
+- Ahmed Amine El Amri
 - Salma El Annaby
 - Justin Chapon
 - Lyna Slifi
-- Nabil BENNACER
+- Nabil Bennacer
 
 ## Prérequis
 
