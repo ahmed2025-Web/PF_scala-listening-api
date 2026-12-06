@@ -28,6 +28,14 @@ class RepositorySpec extends munit.CatsEffectSuite:
     yield assertEquals(all.size, 2)
   }
 
+  test("entries renvoie les écoutes avec leur id") {
+    for
+      repo    <- EcouteRepository.inMemory
+      id      <- repo.add(exemple)
+      entries <- repo.entries
+    yield assertEquals(entries, List(id -> exemple))
+  }
+
   test("update modifie une écoute existante") {
     for
       repo  <- EcouteRepository.inMemory
