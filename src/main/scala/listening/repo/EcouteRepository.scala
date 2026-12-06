@@ -23,6 +23,13 @@ trait EcouteRepository:
   /** Renvoie toutes les écoutes stockées. */
   def list: IO[List[Ecoute]]
 
+  /** Renvoie toutes les écoutes stockées avec leur identifiant.
+    *
+    * Utile pour l'API : le client a besoin de l'id pour modifier ou supprimer
+    * une écoute.
+    */
+  def entries: IO[List[(UUID, Ecoute)]]
+
   /** Remplace une écoute existante.
     *
     * Renvoie l'écoute modifiée, ou `EcouteNotFound` si l'id est inconnu.
@@ -56,6 +63,9 @@ object EcouteRepository:
 
         def list: IO[List[Ecoute]] =
           ref.get.map(_.values.toList)
+
+        def entries: IO[List[(UUID, Ecoute)]] =
+          ref.get.map(_.toList)
 
         def update(id: UUID, ecoute: Ecoute): IO[Either[EcouteError, Ecoute]] =
           ref.modify { ecoutes =>
