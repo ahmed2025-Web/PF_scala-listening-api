@@ -44,6 +44,10 @@ L'API tourne sur http://localhost:8080 et le Swagger sur http://localhost:8080/d
 | GET     | `/ecoutes/export.csv`  | Exporte les écoutes en CSV                    |
 | GET     | `/artistes/top?n=N`    | Top N des artistes par durée moyenne d'écoute |
 
+Pour `/artistes/top`, la durée moyenne d'un artiste est calculée sur **toutes**
+ses écoutes : une même chanson écoutée plusieurs fois compte à chaque écoute
+(pas de regroupement par titre).
+
 Exemple :
 
 ```bash
