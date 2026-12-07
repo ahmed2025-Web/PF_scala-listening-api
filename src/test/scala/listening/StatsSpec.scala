@@ -71,3 +71,45 @@ class StatsSpec extends munit.FunSuite:
       Stats.topArtistes(ecoutes, 2),
       List("C" -> 30.0, "B" -> 20.0)
     )
+
+  test("toCsv produit un CSV bien formé"):
+    val ecoutes = List(
+      Ecoute("alice", "Daft Punk", "One More Time", "electro", 320),
+      Ecoute("bob", "Justice", "D.A.N.C.E", "electro", 240)
+    )
+    assertEquals(
+      Stats.toCsv(ecoutes),
+      "user;artiste;titre;genre;secondes\n" +
+        "alice;Daft Punk;One More Time;electro;320\n" +
+        "bob;Justice;D.A.N.C.E;electro;240\n"
+    )
+
+  test("toCsv échappe les champs contenant ; \" ou un saut de ligne"):
+    val ecoutes = List(
+      Ecoute("u;1", "Art\"X", "Ti\ntre", "g", 10)
+    )
+    assertEquals(
+      Stats.toCsv(ecoutes),
+      "user;artiste;titre;genre;secondes\n" +
+        "\"u;1\";\"Art\"\"X\";\"Ti\ntre\";g;10\n"
+    )
+
+  test("toCsv renvoie seulement l'en-tête pour une liste vide"):
+    assertEquals(
+      Stats.toCsv(List.empty),
+      "user;artiste;titre;genre;secondes\n"
+    )
+
+  test("toCsv trie les lignes de façon déterministe"):
+    val ecoutes = List(
+      Ecoute("zoe", "B", "T2", "g", 2),
+      Ecoute("bob", "A", "T9", "g", 9),
+      Ecoute("alice", "A", "T1", "g", 1)
+    )
+    assertEquals(
+      Stats.toCsv(ecoutes),
+      "user;artiste;titre;genre;secondes\n" +
+        "alice;A;T1;g;1\n" +
+        "bob;A;T9;g;9\n" +
+        "zoe;B;T2;g;2\n"
+    )
