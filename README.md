@@ -12,11 +12,13 @@ Les écoutes sont stockées en mémoire dans une `Map[UUID, Ecoute]`.
 
 ## Groupe
 
-- Ahmed Amine El Amri
-- Salma El Annaby
-- Justin Chapon
-- Lyna Slifi
-- Nabil Bennacer
+| Membre | Contribution |
+| --- | --- |
+| Nabil Bennacer | P1 — Configuration sbt, modèle des écoutes, erreurs, CI et tests de concurrence. |
+| Ahmed Amine El Amri | P2 — Stockage concurrent en mémoire et tests du dépôt. |
+| Salma El Annaby | P3 — Routes CRUD avec Tapir, traitement des erreurs HTTP et tests de l’API. |
+| Lyna Slifi | P4 — Classement des artistes, export CSV et tests associés. |
+| Justin Chapon | P5 — Démarrage du serveur HTTP et intégration de Swagger. |
 
 ## Prérequis
 
@@ -32,6 +34,7 @@ sbt run
 ```
 
 L'API tourne sur http://localhost:8080 et le Swagger sur http://localhost:8080/docs.
+Si le port 8080 est occupé, lance `PORT=18080 sbt run`.
 
 ## Endpoints
 
