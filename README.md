@@ -32,6 +32,7 @@ sbt run
 ```
 
 L'API tourne sur http://localhost:8080 et le Swagger sur http://localhost:8080/docs.
+Si le port 8080 est occupé, lance `PORT=18080 sbt run`.
 
 ## Endpoints
 
